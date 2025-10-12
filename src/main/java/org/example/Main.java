@@ -22,6 +22,8 @@ public class Main {
 
         Categorie c3 = new Categorie("CAT3", "Desserts");
 
+        List<Categorie> categories = Arrays.asList(c1, c2, c3);
+
         Produit p1 = new Produit("P1", "Café", 12, c1);
         Produit p2 = new Produit("P2", "Thé", 10, c1);
         Produit p3 = new Produit("P3", "Chips", 3, c2);
@@ -49,7 +51,10 @@ public class Main {
             scanner.nextLine();
             Serveur serveurChoisi = serveurs.get(srvChoice - 1);
 
-            Ticket ticket = new Ticket(new Date(), serveurChoisi);
+            System.out.print("\tEntrer la date du ticket (format jj/MM/yyyy) : ");
+            String dateStr = scanner.nextLine();
+            Date dateTicket = sdf.parse(dateStr);
+            Ticket ticket = new Ticket(dateTicket, serveurChoisi);
 
             boolean addProduits = true;
             while (addProduits) {
@@ -102,5 +107,7 @@ public class Main {
         Serveur.rapportQuotidien(serveurs, tickets);
         //qst 2
         Serveur.rendementServeurs(serveurs, tickets);
+        //qst 3
+        Categorie.renedementJourDeSemaine(tickets, categories);
     }
 }
